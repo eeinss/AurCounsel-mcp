@@ -6,6 +6,12 @@ The format is inspired by Keep a Changelog. Version numbers in this repository d
 
 ## [0.1.0] - Unreleased
 
+### 2026-12-07 — `review_contract` `existing_revisions`
+
+#### Added
+
+- `review_contract` `existing_revisions` (optional): `accepted` (the default; as before) or `evaluate` — each tracked change already in the upload is listed (type, author, date, clause, text deleted / inserted) and assessed for the represented party (effect, recommendation accept / reject / accept with changes, reason, suggested wording), as a 既有修訂 section in `review_comments` / `memo` and `findings.existing_revisions`. At most 40 are assessed; formatting changes, moves and changes in tables are counted, not assessed. The Word deliverables are unchanged.
+
 ### 2026-12-07 — the `medium` level can be closed; `capabilities.fast_legal`
 
 #### Added
