@@ -1704,6 +1704,10 @@ What this deployment offers right now, read from the service's own table (nothin
 
 ---
 
+## `apply_supplement`
+
+Added 2026-12-07. When a review is completed and `get_job` shows `supplement: "attached"`, `apply_supplement(job_id, items?, revision_author?)` puts that review's supplemental findings into the revised contract. Send all of them (omit `items`) or only some: `items` is a list of the supplemental items' numbers — the numbers that follow the important issues in `review_comments` and `findings`. The call creates a **new review job** (its own `job_id`); poll it with `get_job` and download with `get_artifact` as any review. Its `revised_docx`, `clean_docx` and `redline` carry the changes the chosen supplemental items bring, as tracked changes together with the original review's; its `review_comments` no longer mark the applied items as not in the revision. The original review's files are unchanged. The new job runs at the original review's level and is settled on its own (`high` / `large` are charged by usage, and need a positive prepaid balance as any charged job). Applying again always starts from the original review's revision plus the items chosen that time. Refusals, before any job is created: a review that is not the caller's, not completed, or without attached supplemental findings — `INVALID_INPUT` (`detail: "no_supplement_to_apply"`, with its `supplement`); a review completed before this tool existed — refused by the service (re-run the review); an `items` number that is not one of its supplemental items — `INVALID_INPUT`.
+
 ## `get_job`
 
 ### Purpose
