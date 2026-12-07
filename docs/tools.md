@@ -905,6 +905,17 @@ Apply a requested change to one contract and produce the revised document.
 
 Read what this deployment offers right now. Read-only: it creates no job and calls no model. Everything it returns is read from the service's own capability table at call time — the same table that opens or closes a tool.
 
+### When the `medium` level is not open (added 2026-12-07)
+
+The `medium` level can be closed for a time while `high` and `large` stay open. Then, for every open capability (`draft`, `review`, `compare`, `fast_legal`):
+
+- `capabilities.<capability>.models` lists only `high` and `large`; `implemented_models` still lists `medium`; `<capability>.medium.enabled` is `false`.
+- `capabilities.<capability>.default_model` is `null`: there is no default level.
+- A call that asks for `medium`, **or that omits the level**, returns `ok: false`, `error_code: "PERMISSION_DENIED"`, `context: {"capability": ..., "model": "medium"}` — nothing is sent, no job is created and no model is called. It is never moved to `high` or `large`, which are charged: choose one of them explicitly.
+- Jobs already running finish. When `medium` opens again, `models` lists it and `default_model` is `medium` again.
+
+`capabilities.fast_legal` (added 2026-12-07) has the same fields as the other capabilities and lists the levels `fast_legal` accepts now.
+
 ### Response (live, 2026-10-27)
 
 The `review_types` lists in these examples show the first 30 types without `description`; since 2026-11-03 the live list has 104, and each entry also carries a one-sentence `description` — the contracts it fits and how it differs from similar types — for example:
@@ -2407,7 +2418,7 @@ Before a release of this repository, compare all documented tools against one fr
 
 ### Purpose
 
-Answer a legal question with bounded research and report whether the evidence found was sufficient. Fast Legal performs bounded legal research using AurCounsel's legal retrieval capabilities. `level`: `medium` (the default) is free and the fastest; `high` is charged by usage; `large` is charged by usage and researches the most deeply.
+Answer a legal question with bounded research and report whether the evidence found was sufficient. Fast Legal performs bounded legal research using AurCounsel's legal retrieval capabilities. `level`: `medium` (the default) is free and the fastest; `high` is charged by usage; `large` is charged by usage and researches the most deeply. A level that is not open now (`get_capabilities` `capabilities.fast_legal.models`) is refused with `PERMISSION_DENIED` before anything is sent; while `medium` is not open, an omitted `level` is refused the same way (see [`get_capabilities`](#get_capabilities)).
 
 ### Live description (verbatim)
 

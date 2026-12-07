@@ -6,6 +6,13 @@ The format is inspired by Keep a Changelog. Version numbers in this repository d
 
 ## [0.1.0] - Unreleased
 
+### 2026-12-07 — the `medium` level can be closed; `capabilities.fast_legal`
+
+#### Added
+
+- While the `medium` level is not open, `get_capabilities` lists only `high` and `large` for each open capability, with `default_model` `null`; a call that asks for `medium` or omits the level is refused with `PERMISSION_DENIED` (`context.model` `"medium"`) before any job — never moved to a charged level. Jobs already running finish.
+- `get_capabilities` lists `capabilities.fast_legal` (the levels `fast_legal` accepts now); `fast_legal` refuses a level that is not open with `PERMISSION_DENIED` before anything is sent.
+
 ### 2026-11-22 — review `redline` as one page; `original` with the upload's tracked changes; `clean_docx`
 
 #### Added
