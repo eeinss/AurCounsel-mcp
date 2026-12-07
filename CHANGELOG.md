@@ -6,6 +6,17 @@ The format is inspired by Keep a Changelog. Version numbers in this repository d
 
 ## [0.1.0] - Unreleased
 
+### 2026-12-07 — OCR punctuation corrections apart; English word gaps; existing-revision assessment with the type's 應記載及不得記載事項
+
+#### Added
+
+- `revised_docx`: on a scanned page, punctuation-only corrections are tracked changes by **辨識修正** / **OCR correction**, styled apart in `redline`.
+- `existing_revisions=evaluate` with such a `review_type`: the authority's text is given to the assessment; a conflicting change is recommended for rejection, naming the point.
+
+#### Changed
+
+- A space added or removed between two English letters is a tracked change in `revised_docx`.
+
 ### 2026-12-07 — `review_contract` `existing_revisions`
 
 #### Added
